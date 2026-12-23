@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파수AI, 그림으로 보는 회사 소개</title>
+<style>
+:root{--bg:#f3f6f9;--panel:#fff;--panel-2:#f7f9fc;--navy:#172b4d;--line:#d9e0e8;--ink:#172033;--ink-2:#475467;--ink-3:#5b677a;--accent:#175cd3;--accent-soft:#eaf2ff;--red:#b42318;--green:#087a55}
+html[data-theme="dark"]{--bg:#0d1420;--panel:#16202f;--panel-2:#1b2739;--navy:#101b2e;--line:#33465f;--ink:#eaf1fa;--ink-2:#b3c3d6;--ink-3:#9fb0c5;--accent:#69b0ff;--accent-soft:#1c3352;--red:#ff8f85;--green:#4fd1a1;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--navy);color:#fff}
+.w{max-width:880px;margin:0 auto;padding:0 16px}
+header .w{padding-top:28px;padding-bottom:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#cfdaea}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.top button{background:transparent;color:#fff;border-color:#7389a8;white-space:nowrap}
+h1{font-size:clamp(26px,5.4vw,40px);line-height:1.3;margin:18px 0 10px;text-wrap:balance}
+header p{margin:0;color:#e2eaf5;max-width:42em}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 20px;margin:18px 0}
+h2{font-size:22px;line-height:1.4;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}.sub{color:var(--ink-2)}
+figure{margin:16px 0 0}
+.fig{overflow-x:auto}.fig svg{display:block;width:100%;min-width:300px;max-width:640px;height:auto;margin:0 auto}
+figcaption{color:var(--ink-2);font-size:15px;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}
+.two figure{margin:8px 0 0}
+svg text{font-family:inherit;fill:var(--ink);text-anchor:middle}
+svg text[fill="#fff"]{fill:#fff}
+svg .r{fill:var(--red)}svg .g{fill:var(--green)}svg .a{fill:var(--accent)}svg .m{fill:var(--ink-2)}
+.bx{fill:var(--panel-2);stroke:var(--ink-3);stroke-width:1.2}
+.bl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.ds{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 4}
+.ln{fill:none;stroke:var(--ink-2);stroke-width:1.6}
+.rl{fill:none;stroke:var(--red);stroke-width:2.2}
+.ic{color:var(--ink-2)}.ic.a{color:var(--accent)}.ic.g{color:var(--green)}.ic.r{color:var(--red)}
+.biz{display:grid;gap:4px;margin-top:14px}
+.b{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.b svg{width:48px;height:48px}
+.track{height:16px;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-2)}.num b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.kv div{border-top:2px solid var(--ink-3);padding-top:8px}.kv b{display:block;font-size:22px;line-height:1.3}.kv span{font-size:14px;color:var(--ink-2)}
+.chart{overflow-x:auto;position:relative}.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.bar{display:flex;justify-content:flex-end;margin-top:8px}
+ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}th{color:var(--ink-2);font-weight:600;white-space:nowrap}
+a{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;display:none;z-index:9;background:#172033;color:#fff;padding:9px 12px;border-radius:8px;font-size:13.5px;line-height:1.55;max-width:250px;font-variant-numeric:tabular-nums}
+footer{color:var(--ink-2);font-size:14px;padding:4px 0 40px}
+@media(max-width:680px){.two{grid-template-columns:1fr}section{padding:20px 15px}.kv b{font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.5 L9,4.5 L0,8.5 z" fill="#6b7a90"/></marker>
+<marker id="arR" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.5 L9,4.5 L0,8.5 z" fill="#d0453a"/></marker>
+<symbol id="doc" viewBox="0 0 40 48"><path d="M4 2h22l10 10v34H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 2v10h10M11 21h18M11 28h18M11 35h12" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="lock" viewBox="0 0 40 48"><path d="M11 22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M5 21h30v23H5z" fill="currentColor"/><path d="M20 29v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="man" viewBox="0 0 40 48"><circle cx="20" cy="13" r="10" fill="currentColor"/><path d="M2 47c0-14 7-20 18-20s18 6 18 20z" fill="currentColor"/></symbol>
+<symbol id="code" viewBox="0 0 48 48"><path d="M4 8h40v32H4zM4 16h40" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 22l-6 6 6 6M30 22l6 6-6 6M26 21l-4 14" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="wrench" viewBox="0 0 48 48"><path d="M40 10a11 11 0 0 1-15 14L12 40a5 5 0 0 1-7-7l16-13A11 11 0 0 1 34 5l-6 7 2 6 6 1z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></symbol>
+<symbol id="check" viewBox="0 0 48 48"><path d="M8 6h32v38H8zM17 3h14v7H17z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 26l7 7 12-13" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+</defs></svg>
+
+<header><div class="w">
+<div class="top"><span>코스닥 150900 · 기준일 2026-12-23</span><button id="theme">어둡게 보기</button></div>
+<h1>파수AI는 회사 파일에 자물쇠를 채우는 회사입니다</h1>
+<p>설계도나 고객 명단이 밖으로 새어 나가도 열리지 않게 만드는 프로그램을 팝니다. 지금 버는 돈은 거의 보안에서 나오고, 새로 키우는 사업이 기업용 AI입니다.</p>
+</div></header>
+
+<main class="w">
+
+<section>
+<h2>파일 자체를 잠급니다</h2>
+<figure><div class="fig"><svg viewBox="0 0 320 142" role="img" aria-label="잠긴 파일은 허락된 사람만 열 수 있다">
+<text x="160" y="18" font-size="11" font-weight="700">암호 + 사용 권한</text>
+<use href="#doc" x="134" y="28" width="52" height="62" class="ic"/><use href="#lock" x="164" y="58" width="32" height="38" class="ic a"/>
+<text x="160" y="116" font-size="11">회사 설계도</text>
+<use href="#man" x="29" y="34" width="34" height="41" class="ic g"/><text x="46" y="94" font-size="10.5">허락된 사람</text>
+<rect x="12" y="104" width="68" height="24" rx="5" fill="#087a55"/><text x="46" y="120" font-size="11" font-weight="700" fill="#fff">열림</text>
+<use href="#man" x="257" y="34" width="34" height="41" class="ic r"/><text x="274" y="94" font-size="10.5">그 외 사람</text>
+<rect x="240" y="104" width="68" height="24" rx="5" fill="#b42318"/><text x="274" y="120" font-size="11" font-weight="700" fill="#fff">안 열림</text>
+<path class="ln" d="M126 56H72" marker-end="url(#ar)"/><path class="ln" d="M204 56H248" marker-end="url(#ar)"/>
+</svg></div>
+<figcaption>이런 기술을 DRM(디지털 권한 관리)이라고 부릅니다. 대표 제품은 ‘파수 엔터프라이즈 DRM’이고, 회사는 국내외 1,200여 개 기업에서 250만 명 이상이 쓴다고 공시했습니다.</figcaption></figure>
+
+<div class="two">
+<div><h3>담장만 있으면</h3><figure><div class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="담장 보안은 파일이 유출되면 내용이 읽힌다">
+<rect x="20" y="16" width="110" height="78" rx="4" class="ds"/><use href="#doc" x="55" y="29" width="40" height="48" class="ic"/><text x="75" y="112" font-size="11">회사 안</text>
+<path class="rl" d="M136 54H194" marker-end="url(#arR)"/><text x="165" y="44" font-size="11" class="r">유출</text>
+<use href="#doc" x="225" y="29" width="40" height="48" class="ic"/><text x="245" y="96" font-size="11">회사 밖</text>
+<rect x="195" y="108" width="100" height="26" rx="5" fill="#b42318"/><text x="245" y="125" font-size="11" font-weight="700" fill="#fff">내용이 읽힘</text>
+</svg></div></figure></div>
+<div><h3>파일마다 자물쇠가 있으면</h3><figure><div class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="파일 보안은 유출되어도 열리지 않는다">
+<rect x="20" y="16" width="110" height="78" rx="4" class="ds"/><use href="#doc" x="55" y="29" width="40" height="48" class="ic"/><use href="#lock" x="80" y="54" width="24" height="29" class="ic a"/><text x="75" y="112" font-size="11">회사 안</text>
+<path class="rl" d="M136 54H194" marker-end="url(#arR)"/><text x="165" y="44" font-size="11" class="r">유출</text>
+<use href="#doc" x="225" y="29" width="40" height="48" class="ic"/><use href="#lock" x="250" y="54" width="24" height="29" class="ic a"/><text x="245" y="96" font-size="11">회사 밖</text>
+<rect x="195" y="108" width="100" height="26" rx="5" fill="#087a55"/><text x="245" y="125" font-size="11" font-weight="700" fill="#fff">그대로 잠김</text>
+</svg></div></figure></div>
+</div>
+<p class="sub" style="margin-top:12px">해킹뿐 아니라 직원이 들고 나가는 경우까지 막으려는 방식입니다.</p>
+</section>
+
+<section>
+<h2>문서가 움직이는 길목마다 제품이 있습니다</h2>
+<figure><div class="fig"><svg viewBox="0 0 320 128" role="img" aria-label="문서를 만들고 보고 인쇄하고 보낼 때마다 보호한다">
+<g font-size="11" font-weight="700"><text x="40" y="18">만들 때</text><text x="120" y="18">볼 때</text><text x="200" y="18">뽑을 때</text><text x="280" y="18">보낼 때</text></g>
+<rect x="8" y="28" width="64" height="86" rx="6" class="bl"/><rect x="88" y="28" width="64" height="86" rx="6" class="bl"/><rect x="168" y="28" width="64" height="86" rx="6" class="bl"/><rect x="248" y="28" width="64" height="86" rx="6" class="bl"/>
+<use href="#lock" x="26" y="37" width="28" height="34" class="ic a"/>
+<g class="ln"><rect x="103" y="42" width="34" height="22" rx="2"/><path d="M120 64v7M111 71h18"/><path d="M183 48v-8h34v8M181 48h38v14h-38zM187 57h26v14h-26z"/><path d="M262 43h36v26h-36zl18 14 18-14"/></g>
+<path class="rl" d="M100 74L140 38"/>
+<g font-size="10"><text x="40" y="89">저장하면</text><text x="40" y="103">자동 암호</text><text x="120" y="89">화면 캡처</text><text x="120" y="103">방지</text><text x="200" y="89">워터마크</text><text x="200" y="103">흔적 추적</text><text x="280" y="89">받는 사람</text><text x="280" y="103">지정</text></g>
+<g class="ln"><path d="M74 71H86" marker-end="url(#ar)"/><path d="M154 71H166" marker-end="url(#ar)"/><path d="M234 71H246" marker-end="url(#ar)"/></g>
+</svg></div>
+<figcaption>한 회사의 문서가 전부 이 방식으로 저장되면 다른 제품으로 갈아타기가 어렵습니다. 그래서 한 번 표준으로 뽑히면 그룹 계열사로 퍼지고 오래 쓰입니다.</figcaption></figure>
+</section>
+
+<section>
+<h2>매출은 네 군데서 나옵니다</h2>
+<p class="sub">2026년 1~9월 연결 매출 <span id="tot"></span> 기준입니다. 막대에 손을 대면 작년 같은 기간과 비교됩니다.</p>
+<div class="biz" id="biz"></div>
+<p class="sub">AI 매출은 따로 공개하지 않습니다. 위 네 항목 안에 섞여 있어 지금 얼마나 버는지 알 수 없습니다.</p>
+</section>
+
+<section>
+<h2>한 번 팔면 매년 관리비를 받습니다</h2>
+<figure><div class="fig"><svg viewBox="0 0 320 156" role="img" aria-label="제품을 100원에 팔면 이후 해마다 약 14원의 유지관리비를 받는다">
+<path class="ln" d="M14 124H306"/>
+<rect x="26" y="34" width="48" height="90" rx="3" fill="#175cd3"/><text x="50" y="26" font-size="12" font-weight="700">100원</text><text x="50" y="142" font-size="11">제품 판매</text>
+<rect x="106" y="111.4" width="36" height="12.6" fill="#087a55"/><rect x="158" y="111.4" width="36" height="12.6" fill="#087a55"/><rect x="210" y="111.4" width="36" height="12.6" fill="#087a55"/><rect x="262" y="111.4" width="36" height="12.6" fill="#087a55"/>
+<g font-size="11" font-weight="700" class="g"><text x="124" y="104" class="g">14원</text><text x="176" y="104" class="g">14원</text><text x="228" y="104" class="g">14원</text><text x="280" y="104" class="g">14원</text></g>
+<text x="202" y="142" font-size="11">이후 해마다 유지관리비</text>
+</svg></div>
+<figcaption>제품값을 100원으로 놓은 예시입니다. 공시에 적힌 데이터 보안 제품의 평균 유지관리 요율이 14%, 유상 계약률이 90% 이상입니다. 윈도우나 오피스가 바뀔 때마다 맞춰 줘야 해서 고객이 관리를 끊기 어렵습니다.</figcaption></figure>
+</section>
+
+<section>
+<h2>새로 키우는 AI 사업은 세 가지입니다</h2>
+<div class="two">
+<div><h3>챗GPT 앞의 검문소</h3><figure><div class="fig"><svg viewBox="0 0 320 136" role="img" aria-label="생성형 AI로 보내는 질문에서 민감정보를 걸러낸다">
+<use href="#man" x="16" y="30" width="34" height="41" class="ic"/><text x="33" y="90" font-size="11">직원</text>
+<path class="ln" d="M58 54H114" marker-end="url(#ar)"/><text x="86" y="44" font-size="10">질문·파일</text>
+<rect x="120" y="32" width="78" height="44" rx="6" fill="#175cd3"/><text x="159" y="51" font-size="11" font-weight="700" fill="#fff">AI-R DLP</text><text x="159" y="66" font-size="10.5" fill="#fff">검문소</text>
+<path class="ln" d="M202 54H234" marker-end="url(#ar)"/><text x="218" y="44" font-size="10">통과</text>
+<rect x="240" y="32" width="70" height="44" rx="20" class="bx"/><text x="275" y="58" font-size="11">챗GPT 등</text>
+<path class="rl" d="M159 80V98" marker-end="url(#arR)"/><rect x="96" y="102" width="126" height="26" rx="5" fill="#b42318"/><text x="159" y="119" font-size="10.5" font-weight="700" fill="#fff">개인정보·기밀 차단</text>
+</svg></div><figcaption>직원이 챗GPT나 클로드에 회사 기밀을 붙여 넣으면 보내기 전에 막거나 가립니다.</figcaption></figure></div>
+
+<div><h3>회사 안에만 있는 AI, 엘름</h3><figure><div class="fig"><svg viewBox="0 0 320 136" role="img" aria-label="엘름은 회사 내부 서버에 설치하는 AI다">
+<rect x="8" y="10" width="228" height="116" rx="6" class="ds"/><text x="122" y="28" font-size="11" font-weight="700">회사 안 서버</text>
+<use href="#doc" x="26" y="42" width="34" height="41" class="ic"/><text x="43" y="102" font-size="10.5">사내 문서</text>
+<path class="ln" d="M70 64H100" marker-end="url(#ar)"/><text x="85" y="55" font-size="10">참고</text>
+<rect x="106" y="44" width="50" height="40" rx="6" fill="#175cd3"/><text x="131" y="68" font-size="12" font-weight="700" fill="#fff">엘름</text>
+<path class="ln" d="M160 64H190" marker-end="url(#ar)"/><text x="175" y="55" font-size="10">답변</text>
+<use href="#man" x="196" y="44" width="30" height="36" class="ic"/><text x="211" y="102" font-size="10.5">직원</text>
+<path class="rl" d="M239 56l14 16M253 56l-14 16"/>
+<rect x="258" y="44" width="54" height="40" rx="18" class="bx"/><text x="285" y="68" font-size="10.5">외부 AI</text>
+</svg></div><figcaption>자료를 밖으로 보내지 않고 회사 서버에 직접 설치하는 AI입니다. 보안 때문에 챗GPT를 쓰기 어려운 기업과 기관을 겨냥합니다.</figcaption></figure></div>
+
+<div><h3>AI에게 줄 문서 정리, 랩소디</h3><figure><div class="fig"><svg viewBox="0 0 320 124" role="img" aria-label="랩소디는 흩어진 사본 중 최신본을 찾아준다">
+<rect x="10" y="10" width="70" height="28" rx="4" class="bx"/><rect x="10" y="48" width="70" height="28" rx="4" class="bx"/><rect x="10" y="86" width="70" height="28" rx="4" class="bx"/>
+<g font-size="10.5"><text x="45" y="28">최종</text><text x="45" y="66">진짜 최종</text><text x="45" y="104">최종 수정</text></g>
+<g class="ln"><path d="M84 24L112 50" marker-end="url(#ar)"/><path d="M84 62H112" marker-end="url(#ar)"/><path d="M84 100L112 74" marker-end="url(#ar)"/></g>
+<rect x="118" y="40" width="70" height="44" rx="6" fill="#175cd3"/><text x="153" y="66" font-size="11.5" font-weight="700" fill="#fff">랩소디</text>
+<path class="ln" d="M192 62H226" marker-end="url(#ar)"/>
+<rect x="232" y="44" width="78" height="36" rx="5" fill="#087a55"/><text x="271" y="66" font-size="11" font-weight="700" fill="#fff">최신본 하나</text>
+</svg></div><figcaption>비슷한 사본이 많으면 AI도 틀린 답을 냅니다. 원래 있던 문서관리 제품이 AI 준비 작업용으로 다시 쓰이는 셈입니다.</figcaption></figure></div>
+
+<div><h3>실제로 쓰는 곳</h3>
+<table><tbody>
+<tr><th>KIST</th><td>엘름으로 문서 조회와 연구계획서 초안 작성. <b>구축 완료</b></td></tr>
+<tr><th>대법원</th><td>AI로 문서 속 개인정보를 찾아 가리는 제품. <b>공급 완료</b></td></tr>
+<tr><th>리안헤어</th><td>엘름으로 맞춤 스타일 추천 서비스. <b>개발 착수</b></td></tr>
+</tbody></table><p class="sub" style="font-size:15px;margin-top:8px">세 건 모두 파수AI가 받는 금액은 공개되지 않았습니다.</p></div>
+</div>
+</section>
+
+<section>
+<h2>실적은 늘 4분기에 몰립니다</h2>
+<p class="sub">기업과 공공기관이 연말에 예산을 쓰기 때문으로 보입니다(작성자 해석). 그래서 이 회사는 앞 분기만 보고 판단하기 어렵습니다.</p>
+<div class="kv" id="kv"></div>
+<figure><div class="chart"><svg id="chart" viewBox="0 0 720 400" role="img" aria-label="분기별 매출과 영업이익"></svg></div>
+<div class="bar"><button id="csv">숫자 내려받기(CSV)</button></div>
+<figcaption id="ccap"></figcaption></figure>
+</section>
+
+<section>
+<h2>누가 돈을 내나</h2>
+<p>보안 투자 여력이 있는 대기업과 공공기관이 중심입니다. 공시에 표준 제품으로 채택했다고 적힌 곳은 삼성그룹, 포스코, CJ, 롯데, DB이고 정부 중앙부처도 대부분 도입했다고 합니다.</p>
+<p>2026년 1~9월 주요 매출처는 포스코DX, 롯데이노베이트, 동행복권, CJ올리브네트웍스, LS ITC, 한국인터넷진흥원, LG CNS, 그레이프소프트, SK 등입니다. 이들을 다 합쳐도 매출의 약 23%라 한 고객에 크게 기대지는 않습니다.</p>
+<p>국내 문서 보안 경쟁사는 마크애니와 소프트캠프입니다. 파수AI는 스스로 국내 1위라고 하지만, 공시에서도 정확한 점유율은 계산할 수 없다고 밝혔습니다.</p>
+</section>
+
+<section>
+<h2>회사 구조</h2>
+<figure><div class="fig"><svg viewBox="0 0 320 204" role="img" aria-label="파수AI가 스패로우와 미국 심볼로직을 거느린다">
+<rect x="90" y="12" width="140" height="42" rx="6" fill="#175cd3"/><text x="160" y="30" font-size="12" font-weight="700" fill="#fff">파수AI</text><text x="160" y="45" font-size="10.5" fill="#fff">문서 보안·AI</text>
+<path class="ln" d="M160 54V68M66 82V68H236V82"/>
+<text x="42" y="80" font-size="10.5" font-weight="700" class="a">88%</text><text x="262" y="80" font-size="10.5" font-weight="700" class="a">72%</text>
+<rect x="10" y="86" width="112" height="42" rx="6" class="bl"/><text x="66" y="104" font-size="11.5" font-weight="700">스패로우</text><text x="66" y="119" font-size="10.5">코드 보안 검사</text>
+<rect x="166" y="86" width="140" height="42" rx="6" class="bl"/><text x="236" y="104" font-size="11.5" font-weight="700">심볼로직</text><text x="236" y="119" font-size="10.5">미국 지주회사</text>
+<path class="ln" d="M236 128V140M190 152V140H276V152"/>
+<rect x="152" y="152" width="76" height="42" rx="6" class="bx"/><text x="190" y="170" font-size="10.5" font-weight="700">Fasoo Inc.</text><text x="190" y="185" font-size="10.5">미국 판매</text>
+<rect x="238" y="152" width="76" height="42" rx="6" class="bx"/><text x="276" y="170" font-size="10.5" font-weight="700">컨실릭스</text><text x="276" y="185" font-size="10.5">AI 컨설팅</text>
+</svg></div>
+<figcaption>스패로우는 돈을 벌고(1~9월 순이익 19.1억원), 미국은 아직 씁니다(같은 기간 순손실 Fasoo Inc. 9.6억원, 심볼로직 11.7억원). 심볼로직은 2026년 6월 미국 AI 컨설팅사 컨실릭스와 함께 세웠습니다. 최대주주는 창업자 조규곤 대표로 19.25%를 갖고 있습니다.</figcaption></figure>
+</section>
+
+<section>
+<h2>좋게 볼 점과 조심할 점</h2>
+<div class="two">
+<div><h3>좋게 볼 점</h3><ul>
+<li>매출의 37%가 유지관리 등 반복되는 성격이라 바닥이 단단합니다.</li>
+<li>직접 원가가 적은 소프트웨어라 매출이 늘면 이익이 더 빨리 늘어납니다.</li>
+<li>1~9월은 2023~2025년 내리 적자였는데 2026년에는 흑자입니다.</li>
+</ul></div>
+<div><h3>조심할 점</h3><ul>
+<li>이름은 AI지만 AI 매출 규모가 공개되지 않아 확인이 안 됩니다.</li>
+<li>미국 법인은 아직 적자이고 수출은 매출의 <span id="exp"></span>뿐입니다.</li>
+<li>한 해 이익이 4분기 한 번에 결정됩니다. 연말 계약이 밀리면 실적이 크게 흔들립니다.</li>
+</ul></div>
+</div>
+</section>
+
+<footer>
+<p><b>출처</b> 숫자와 제품 설명은 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000021">2026년 3분기 분기보고서</a>(2026-11-16 제출)와 2023~2026년 정기보고서에서 가져왔습니다. 고객 사례는 보안뉴스 <a href="https://www.boannews.com/news/articleView.html?idxno=141592">KIST</a>, <a href="https://www.boannews.com/news/articleView.html?idxno=139301">대법원</a>, 바이라인네트워크 <a href="https://byline.network/2026/07/21-584/">리안헤어</a>, 검문소 제품 설명은 <a href="https://byline.network/2026/10/14-642/">바이라인네트워크</a> 기사입니다.</p>
+<p>원래 이름은 ‘파수’였고 2026년 3월 30일 주주총회에서 파수AI로 바꿨습니다. 주가와 가치평가는 다루지 않았습니다. 투자 권유가 아닙니다.</p>
+</footer>
+</main>
+<div id="tip"></div>
+<script>
+const DATA={
+ q:["1Q23","2Q23","3Q23","4Q23","1Q24","2Q24","3Q24","4Q24","1Q25","2Q25","3Q25","4Q25","1Q26","2Q26","3Q26"],
+ rev:[7425140911,9959438929,9616714092,15662271562,8140191628,11298374192,9783924834,16880837721,8432863130,10698906240,10449307647,17094975561,9004889928,13128399489,13476352487].map(v=>v/1e8),
+ op:[-1745962577,385896214,561447088,4613594065,-1419820343,644488798,-616944861,5292547738,-2714604680,-938848887,254920294,5934499157,-2017098184,1006287416,1247931557].map(v=>v/1e8),
+ exp9:14.16321,
+ biz:[["doc","문서 자물쇠","데이터 보안","파일 암호화 제품 판매",139.49546,116.08272],
+  ["wrench","관리비","유지관리 등","이미 판 제품을 해마다 손봐 주는 값",132.57161,118.80173],
+  ["code","코드 검사기","애플리케이션 보안","프로그램 속 해킹 구멍을 미리 찾는 제품(자회사 스패로우)",73.06799,52.43091],
+  ["check","보안 과외","정보보호 컨설팅","인증 준비와 모의 해킹",10.96136,8.49541]]};
+const $=i=>document.getElementById(i),f=(v,d=1)=>v.toFixed(d).replace("-","−"),pc=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
+const sum=a=>a.reduce((x,y)=>x+y,0),tip=$("tip");
+function show(h,e){const p=e.touches?e.touches[0]:e;tip.innerHTML=h;tip.style.display="block";const w=tip.offsetWidth,t=tip.offsetHeight;let x=p.clientX+14,y=p.clientY+14;if(x+w>innerWidth-6)x=p.clientX-w-14;if(y+t>innerHeight-6)y=p.clientY-t-14;tip.style.left=Math.max(6,x)+"px";tip.style.top=Math.max(6,y)+"px"}
+const hide=()=>tip.style.display="none";
+const T=sum(DATA.biz.map(b=>b[4]));$("tot").textContent=f(T)+"억원";$("exp").textContent=f(DATA.exp9/T*100,0)+"%";
+DATA.biz.forEach(b=>{const s=b[4]/T*100,d=document.createElement("div");d.className="b";
+ d.innerHTML=`<svg class="ic a" aria-hidden="true"><use href="#${b[0]}"/></svg><div><h3>${b[1]} <span class="sub" style="font-weight:400;font-size:15px">${b[2]}</span></h3><div class="sub" style="font-size:15px">${b[3]}</div><div class="track"><i style="width:${s}%"></i></div><div class="num"><b>${f(s)}%</b> · ${f(b[4])}억원 · 작년보다 ${pc((b[4]/b[5]-1)*100)}</div></div>`;
+ const t=d.querySelector(".track"),h=e=>show(`<b>${b[2]}</b><br>2026년 1~9월 ${f(b[4])}억원<br>2025년 1~9월 ${f(b[5])}억원<br>출처: 분기보고서`,e);
+ t.addEventListener("mousemove",h);t.addEventListener("touchstart",h,{passive:true});t.addEventListener("touchmove",h,{passive:true});t.addEventListener("mouseleave",hide);t.addEventListener("touchend",hide);$("biz").append(d)});
+const yr=(a,i)=>sum(a.slice(i,i+4)),r25=yr(DATA.rev,8),o25=yr(DATA.op,8),r9=sum(DATA.rev.slice(12)),o9=sum(DATA.op.slice(12)),p9=sum(DATA.rev.slice(8,11)),po9=sum(DATA.op.slice(8,11));
+$("kv").innerHTML=`<div><b>${f(r25,0)}억원</b><span>2025년 매출<br>영업이익 ${f(o25)}억원</span></div><div><b>${f(r9,0)}억원</b><span>2026년 1~9월 매출<br>작년보다 ${pc((r9/p9-1)*100)}</span></div><div><b>${f(o9)}억원</b><span>2026년 1~9월 영업이익<br>작년 같은 기간 ${f(po9)}억원</span></div>`;
+$("ccap").textContent=`진한 막대가 4분기입니다. 2025년에는 4분기 한 번에 연 매출의 ${f(DATA.rev[11]/r25*100,0)}%가 나왔고, 1~9월 적자 ${f(-po9)}억원을 4분기 이익 ${f(DATA.op[11])}억원이 뒤집었습니다. 연결 기준, 단위 억원입니다.`;
+function draw(){const N=DATA.q.length,X0=52,W=656,st=W/N,cx=i=>X0+st*(i+.5);
+ const y1=v=>200-v/180*160,y2=v=>332-v/70*66;let s="";
+ const t=(x,y,c,a="middle",w=400,k="m")=>`<text x="${x}" y="${y}" font-size="12.5" font-weight="${w}" class="${k}" style="text-anchor:${a}">${c}</text>`;
+ s+=t(4,18,"매출(억원)","start",700,"");
+ [0,60,120,180].forEach(v=>s+=`<path d="M${X0} ${y1(v)}H708" stroke="var(--line)"/>`+t(44,y1(v)+4,v,"end"));
+ s+=t(4,236,"영업이익(억원)","start",700,"");
+ [-30,0,30,60].forEach(v=>s+=`<path d="M${X0} ${y2(v)}H708" stroke="${v?"var(--line)":"var(--ink-3)"}"/>`+t(44,y2(v)+4,f(v,0),"end"));
+ DATA.q.forEach((q,i)=>{const k=q[0]=="4",o=DATA.op[i];
+  s+=`<rect x="${cx(i)-14}" y="${y1(DATA.rev[i])}" width="28" height="${200-y1(DATA.rev[i])}" fill="var(--accent)" opacity="${k?1:.45}"/>`;
+  s+=`<rect x="${cx(i)-14}" y="${Math.min(y2(o),y2(0))}" width="28" height="${Math.abs(y2(o)-y2(0))}" fill="var(--${o<0?"ink-3":"green"})" opacity="${k?1:.65}"/>`;
+  s+=t(cx(i),390,q)});
+ s+=`<g id="gd" style="display:none"><path stroke="var(--ink)" stroke-dasharray="3 3"/><circle r="4.5" fill="var(--ink)"/><circle r="4.5" fill="var(--ink)"/></g><rect id="hit" x="${X0}" y="20" width="${W}" height="352" fill="transparent"/>`;
+ const c=$("chart");c.innerHTML=s;const g=$("gd"),h=$("hit");
+ const mv=e=>{const p=e.touches?e.touches[0]:e,r=c.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor(((p.clientX-r.left)/r.width*720-X0)/st))),m=g.children;
+  g.style.display="";m[0].setAttribute("d",`M${cx(i)} 24V370`);m[1].setAttribute("cx",cx(i));m[1].setAttribute("cy",y1(DATA.rev[i]));m[2].setAttribute("cx",cx(i));m[2].setAttribute("cy",y2(DATA.op[i]));
+  show(`<b>20${DATA.q[i].slice(2)}년 ${DATA.q[i][0]}분기</b><br>매출 ${f(DATA.rev[i])}억원${i>3?` (전년 대비 ${pc((DATA.rev[i]/DATA.rev[i-4]-1)*100)})`:""}<br>영업이익 ${f(DATA.op[i])}억원<br>출처: 정기보고서(연결)`,e)};
+ const out=()=>{g.style.display="none";hide()};
+ h.addEventListener("mousemove",mv);h.addEventListener("touchstart",mv,{passive:true});h.addEventListener("touchmove",mv,{passive:true});h.addEventListener("mouseleave",out);h.addEventListener("touchend",out)}
+draw();
+$("theme").onclick=()=>{const d=document.documentElement,k=d.dataset.theme=="dark";d.dataset.theme=k?"light":"dark";$("theme").textContent=k?"어둡게 보기":"밝게 보기"};
+$("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff분기,매출(억원),영업이익(억원)\n"+DATA.q.map((q,i)=>[q,DATA.rev[i].toFixed(2),DATA.op[i].toFixed(2)].join()).join("\n")],{type:"text/csv"}));a.download="파수AI_분기실적.csv";a.click()};
+</script>
+</body>
+</html>
